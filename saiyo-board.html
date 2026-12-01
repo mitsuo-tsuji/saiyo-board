@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- internal tool: keep out of search results (the Cloudflare copy also sends X-Robots-Tag via _headers; robots.txt does not block crawling, so this tag can be read) -->
+<meta name="robots" content="noindex, nofollow">
 <title>採用ボード</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +15,7 @@
   --brand:#00A0E9; --brand-ink:#FFFFFF; --zebra:#F1F8FD;
   --primary:#0077B6; --primary-ink:#FFFFFF; --primary-soft:#E1F3FC; --star:#F2AE00; --danger:#D23F3F;
   --soon:#FFF1C2; --soon-ink:#6E5000; --warn:#FFE3DC; --warn-ink:#8A2E16; --shadow:0 2px 0 rgba(29,42,48,.06);
-  --s-doc:#4C84F0; --s-first:#8A63E8; --s-final:#E9821C; --s-offer:#1FA25C; --s-out:#8C97A3;
+  --s-doc:#4C84F0; --s-first:#8A63E8; --s-final:#E9821C; --s-offer:#1FA25C; --s-hired:#9A6F00; --s-out:#8C97A3;
   color-scheme:light;
   box-sizing:border-box;
   padding-top:env(safe-area-inset-top,0px);
@@ -25,7 +27,7 @@
     --brand:#0A6A9C; --brand-ink:#FFFFFF; --zebra:#172B3B;
     --primary:#45B8EE; --primary-ink:#04202F; --primary-soft:#15384F; --star:#FFC93D; --danger:#FF7676;
     --soon:#433A16; --soon-ink:#FFE08A; --warn:#4A2A22; --warn-ink:#FFC2B0; --shadow:none;
-    --s-doc:#6F9CFF; --s-first:#A88BFF; --s-final:#FFA14A; --s-offer:#3FCB7E; --s-out:#8C97A3;
+    --s-doc:#6F9CFF; --s-first:#A88BFF; --s-final:#FFA14A; --s-offer:#3FCB7E; --s-hired:#E2B33C; --s-out:#8C97A3;
     color-scheme:dark;
   }
 }
@@ -34,7 +36,7 @@
     --brand:#0A6A9C; --brand-ink:#FFFFFF; --zebra:#172B3B;
   --primary:#45B8EE; --primary-ink:#04202F; --primary-soft:#15384F; --star:#FFC93D; --danger:#FF7676;
   --soon:#433A16; --soon-ink:#FFE08A; --warn:#4A2A22; --warn-ink:#FFC2B0; --shadow:none;
-  --s-doc:#6F9CFF; --s-first:#A88BFF; --s-final:#FFA14A; --s-offer:#3FCB7E; --s-out:#8C97A3;
+  --s-doc:#6F9CFF; --s-first:#A88BFF; --s-final:#FFA14A; --s-offer:#3FCB7E; --s-hired:#E2B33C; --s-out:#8C97A3;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:inherit}
@@ -146,7 +148,7 @@ td .flag{margin:4px 0 0}
 .tag.agent{background:color-mix(in srgb,var(--s-final) 18%,transparent)}
 .flag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--warn);color:var(--warn-ink);margin-left:6px;white-space:nowrap}
 
-.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
+.board{display:grid;grid-template-columns:repeat(6,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px}
 .col{background:color-mix(in srgb,var(--c) 7%,var(--bg));border:1.5px solid color-mix(in srgb,var(--c) 25%,var(--line));border-radius:18px;padding:10px;min-height:200px;display:flex;flex-direction:column;gap:8px;transition:background .15s}
 .col.over{background:color-mix(in srgb,var(--c) 18%,var(--bg))}
 .col h3{margin:2px 4px 4px;font-size:15px;display:flex;justify-content:space-between;align-items:center;color:var(--c)}
@@ -291,6 +293,29 @@ body.locked .wrap,body.locked dialog{display:none!important}
 .logchg{font-size:12px;color:var(--muted);margin-top:2px;white-space:pre-wrap;word-break:break-all}
 .logact{display:inline-block;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;background:var(--primary-soft);color:var(--ink);white-space:nowrap}
 .logact.del{background:var(--warn);color:var(--warn-ink)}
+.whoami{display:none;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:999px;background:rgba(255,255,255,.16);color:var(--brand-ink);font-size:13px;font-weight:700;max-width:260px}
+.whoami.show{display:inline-flex}
+.whoami img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;flex:0 0 28px}
+.whoami span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.entrybox{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:24px;background:var(--bg)}
+body.show-entry .entrybox{display:flex}
+body.show-entry .lock,body.show-entry .brandbar,body.show-entry .wrap{display:none!important}
+.entrybox .lockcard{width:min(440px,100%)}
+.entrybox .lockcard p{margin-bottom:12px}
+.entrybox a.btn{display:block;text-decoration:none;text-align:center;margin-top:8px}
+.entrybox .linkbtn{margin-top:14px;display:inline-block}
+.todo{display:grid;grid-template-columns:24px 1fr auto auto 28px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.todo:last-child{border-bottom:0}
+.todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--primary);margin:0}
+.todo .tt{font-size:14px;word-break:break-word}
+.todo.done .tt{text-decoration:line-through;color:var(--muted)}
+.duetag{font-size:12px;font-weight:700;padding:1px 8px;border-radius:8px;white-space:nowrap;background:var(--surface2);color:var(--muted)}
+.duetag.over{background:var(--warn);color:var(--warn-ink)}
+.duetag.soon{background:var(--soon);color:var(--soon-ink)}
+.whotag{font-size:12px;color:var(--muted);white-space:nowrap}
+.todoadd{display:grid;grid-template-columns:1fr 150px 140px auto;gap:8px;margin-top:10px}
+.todoadd input{padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);width:100%}
+@media (max-width:700px){ .todoadd{grid-template-columns:1fr 1fr} .todo{grid-template-columns:24px 1fr 28px} .todo .duetag,.todo .whotag{grid-column:2} }
 @media (max-width:700px){
   h1{font-size:25px}
   .grid,.mgrid{grid-template-columns:1fr}
@@ -301,11 +326,22 @@ body.locked .wrap,body.locked dialog{display:none!important}
 </style>
 </head>
 <body class="locked">
+<div class="entrybox" id="entry" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+  <div class="lockcard">
+    <div class="ic" aria-hidden="true">🔑</div>
+    <h1 id="entryTitle">採用ボード</h1>
+    <p>採用ボードを使うには、崎山組の claude.ai のアカウントでログインしてください。</p>
+    <p class="small muted">下のボタンを押すと claude.ai が開きます。ログインしていない場合は、claude.ai のログイン画面が出ます。</p>
+    <a class="btn primary" href="https://claude.ai/artifact/AE2iaCbyZVzkDoYA3T28Ep" target="_top" rel="noopener">claude.ai でログインして開く</a>
+    <button type="button" class="linkbtn" id="entrySample">見本を見る（データは保存されません）</button>
+  </div>
+</div>
 <div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
   <form class="lockcard" id="lockForm" novalidate>
     <div class="ic" aria-hidden="true">🔒</div>
     <h1 id="lockTitle">採用ボード</h1>
     <p>合言葉を入力してください</p>
+    <p class="small" id="logoutNote" hidden style="text-align:left;background:var(--primary-soft);color:var(--ink);border-radius:12px;padding:10px 12px">採用ボードからログアウトしました。<br>claude.ai からもログアウトするには、claude.ai の画面のアカウントのメニューから「ログアウト」を選んでください。共有のパソコンでは、必ず claude.ai からもログアウトしてください。</p>
     <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" aria-label="合言葉">
     <div class="err" id="lockErr" role="alert"></div>
     <button class="btn primary" type="submit" id="lockGo">開く</button>
@@ -318,7 +354,8 @@ body.locked .wrap,body.locked dialog{display:none!important}
       <p class="sub" id="summary">読み込み中…</p>
     </div>
     <div class="hbtns">
-      <button class="btn" id="lockBtn" type="button" title="席を外すときに押すと、合言葉の画面に戻ります">🔒 ロックする</button>
+      <span class="whoami" id="whoami" title="今ログインしている claude.ai のアカウント"><img id="whoImg" alt=""><span id="whoName"></span></span>
+      <button class="btn" id="lockBtn" type="button" title="採用ボードを閉じて、合言葉の画面に戻ります">ログアウト</button>
       <button class="btn" id="docReadBtn" type="button" hidden>📄 PDF・画像から登録</button>
       <button class="btn" id="pasteBtn" type="button">エージェントのメールから登録</button>
       <button class="btn primary" id="addBtn" type="button">＋ 応募者を追加</button>
@@ -333,6 +370,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
     <button type="button" role="tab" data-tab="agents">エージェント</button>
     <button type="button" role="tab" data-tab="stats" hidden>集計</button>
     <button type="button" role="tab" data-tab="mail">メール</button>
+    <button type="button" role="tab" data-tab="todos">ToDo</button>
     <button type="button" role="tab" data-tab="logs">記録</button>
   </nav>
 
@@ -367,6 +405,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
   <section id="tab-agents" hidden></section>
   <section id="tab-stats" hidden></section>
   <section id="tab-mail" hidden></section>
+  <section id="tab-todos" hidden></section>
   <section id="tab-logs" hidden></section>
 </div>
 
@@ -417,6 +456,17 @@ body.locked .wrap,body.locked dialog{display:none!important}
         <legend>選考</legend>
         <div class="f"><label>選考ステータス</label><div class="stagepick" id="stagePick"></div></div>
         <div class="f" style="margin-top:12px"><label for="memo">共有メモ</label><textarea id="memo" placeholder="チームで共有したいこと（評価は下の「面接評価」へ）"></textarea></div>
+      </fieldset>
+      <fieldset>
+        <legend>ToDo</legend>
+        <div id="todoBox"></div>
+        <div class="todoadd" id="todoAdd">
+          <input id="todoText" placeholder="やること（例：内定通知書を送る）" aria-label="ToDo の内容" autocomplete="off">
+          <input id="todoDue" type="date" aria-label="期限（任意）" title="期限（任意）">
+          <input id="todoWho" list="todoWhoList" placeholder="担当者（任意）" aria-label="担当者（任意）" autocomplete="off"><datalist id="todoWhoList"></datalist>
+          <button type="button" class="btn small primary" id="todoAddBtn">＋ 追加</button>
+        </div>
+        <div class="err" id="todoErr" role="alert"></div>
       </fieldset>
       <fieldset>
         <legend>給与条件</legend>
@@ -594,9 +644,10 @@ body.locked .wrap,body.locked dialog{display:none!important}
     {key:'first', label:'一次面接',     c:'var(--s-first)'},
     {key:'final', label:'最終面接',     c:'var(--s-final)'},
     {key:'offer', label:'内定',         c:'var(--s-offer)'},
+    {key:'hired', label:'採用',         c:'var(--s-hired)'},
     {key:'out',   label:'見送り・辞退', c:'var(--s-out)'}
   ];
-  const FLOW = ['doc','first','final','offer'];
+  const FLOW = ['doc','first','final','offer','hired'];
   const ROUNDS = [{k:'first',label:'一次面接'},{k:'final',label:'最終面接'}];
   const SOURCES = ['求人サイト','インディード','ハローワーク','自社サイト','エージェント','社員紹介','SNS','その他'];
   const JOB_ST = [
@@ -689,6 +740,8 @@ body.locked .wrap,body.locked dialog{display:none!important}
 
   // ================= small renderers =================
   function starsHTML(n){
+    // ratings come from stored data that other people can write: force a number 0-5 before it touches HTML
+    n = Math.max(0, Math.min(5, Number(n) || 0)); n = Math.round(n * 10) / 10;
     let s = '<span class="stars" aria-label="評価 '+n+'／5">';
     for(let i=1;i<=5;i++) s += i<=Math.round(n) ? '★' : '<span class="off">★</span>';
     return s+'</span>';
@@ -742,7 +795,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
     statsBtn.hidden = !S.admin;
     if(S.tab === 'stats' && !S.admin) S.tab = 'apps';
     document.querySelectorAll('#tabs [data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === S.tab)));
-    ['apps','jobs','agents','stats','mail','logs'].forEach(t => $('tab-'+t).hidden = t !== S.tab);
+    ['apps','jobs','agents','stats','mail','todos','logs'].forEach(t => $('tab-'+t).hidden = t !== S.tab);
 
     const add = $('addBtn');
     const label = {apps:'＋ 応募者を追加', jobs:'＋ 求人を追加', agents:'＋ エージェントを追加'}[S.tab];
@@ -759,6 +812,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
     else if(S.tab === 'stats') renderStats();
     else if(S.tab === 'mail') renderMail();
     else if(S.tab === 'logs') renderLogs();
+    else if(S.tab === 'todos') renderTodos();
   }
 
   // ---------- applicants ----------
@@ -944,13 +998,13 @@ body.locked .wrap,body.locked dialog{display:none!important}
       + '<select class="selpill" id="rangeSel" aria-label="集計期間">'+opts.map(o => '<option value="'+o[0]+'"'+(o[0]===S.range?' selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>';
     const offers = apps.filter(a => a.stage === 'offer').length;
     h += '<div class="spanel" style="margin-bottom:12px"><div class="totals">'
-      + '<div><b>'+apps.length+'</b>応募数</div><div><b>'+apps.filter(isActive).length+'</b>選考中</div><div><b>'+offers+'</b>内定</div>'
+      + '<div><b>'+apps.length+'</b>応募数</div><div><b>'+apps.filter(isActive).length+'</b>選考中</div><div><b>'+offers+'</b>内定</div><div><b>'+apps.filter(a => a.stage === 'hired').length+'</b>採用</div>'
       + '<div><b>'+(apps.length?Math.round(offers/apps.length*100):0)+'%</b>内定率</div></div></div>';
     h += '<div class="statgrid">';
     // funnel
-    const f = [apps.length, apps.filter(a => reachedOf(a)>=1).length, apps.filter(a => reachedOf(a)>=2).length, apps.filter(a => reachedOf(a)>=3).length];
-    const fl = ['応募（書類選考）','一次面接','最終面接','内定'];
-    const fc = ['var(--s-doc)','var(--s-first)','var(--s-final)','var(--s-offer)'];
+    const f = [apps.length, apps.filter(a => reachedOf(a)>=1).length, apps.filter(a => reachedOf(a)>=2).length, apps.filter(a => reachedOf(a)>=3).length, apps.filter(a => reachedOf(a)>=4).length];
+    const fl = ['応募（書類選考）','一次面接','最終面接','内定','採用'];
+    const fc = ['var(--s-doc)','var(--s-first)','var(--s-final)','var(--s-offer)','var(--s-hired)'];
     h += '<div class="spanel"><h3>選考の通過率</h3>'+barsHTML(f.map((v,i) => ({label:fl[i], value:v, c:fc[i], sub: i===0 ? '' : (f[i-1] ? Math.round(v/f[i-1]*100)+'%' : '—')})))
       + '<p class="hint">右の％は、ひとつ前の段階から進んだ割合です。見送り・辞退の人も、どこまで進んだかで数えています。</p></div>';
     // source
@@ -1058,8 +1112,9 @@ body.locked .wrap,body.locked dialog{display:none!important}
   // Who did what, when, to which applicant. Visible to everyone the board is shared with.
   // Field changes keep before/after values (cut to 100 chars), except salary: field names only.
   const LOG_DAYS = 365;
-  const LOG_ACTIONS = { open:'ボードを開いた', create:'応募者を追加', update:'応募者を書き換え', delete:'応募者を削除', stage:'選考段階を変更',
-    salary_open:'給与条件を開いた', salary_update:'給与条件を書き換え', file_add:'書類を添付', file_open:'書類を開いた', file_remove:'書類を外した', review:'評価を書いた' };
+  const LOG_ACTIONS = { open:'ボードを開いた', logout:'ログアウトした', create:'応募者を追加', update:'応募者を書き換え', delete:'応募者を削除', stage:'選考段階を変更',
+    salary_open:'給与条件を開いた', salary_update:'給与条件を書き換え', file_add:'書類を添付', file_open:'書類を開いた', file_remove:'書類を外した', review:'評価を書いた',
+    todo_add:'ToDo を追加', todo_done:'ToDo を完了', todo_undo:'ToDo を未完了に戻した', todo_remove:'ToDo を削除' };
   const LOG_FIELDS = [['name','氏名'],['kana','ふりがな'],['birthDate','生年月日'],['phone','電話番号'],['postal','郵便番号'],['address','住所'],['email','メールアドレス'],
     ['quals','資格'],['qualOther','その他の資格'],['jobId','応募求人'],['source','応募経路'],['appliedAt','応募日'],['agentId','エージェント会社'],['agentComment','推薦コメント'],['memo','共有メモ']];
   let logQueue = [];
@@ -1446,6 +1501,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
     $('viewTitle').textContent = f.name || '書類'; body.innerHTML = ''; st.textContent = '読み込んでいます…';
     viewDlg.showModal();
     const src = '/_blob/' + f.id;
+    if(!/^[0-9a-f]{32}$/.test(String(f.id || ''))){ st.textContent = 'この書類は開けません（ファイルの情報が正しくありません）。'; return; }
     const fail = () => { if(seq === viewSeq) st.textContent = 'この書類を表示できませんでした。会社のアカウントで claude.ai にログインしているか確認し、ページを開き直してください。'; };
     try {
       if(f.type !== 'application/pdf'){
@@ -1458,7 +1514,8 @@ body.locked .wrap,body.locked dialog{display:none!important}
       const buf = new Uint8Array(await res.arrayBuffer());
       if(seq !== viewSeq) return;
       const lib = await loadPdfjs();
-      const pdf = await lib.getDocument({data: buf}).promise;
+      // isEvalSupported:false blocks CVE-2024-4367 (malicious fonts running code) in pdf.js 3.x
+      const pdf = await lib.getDocument({data: buf, isEvalSupported: false}).promise;
       const n = Math.min(pdf.numPages, 20);
       for(let i = 1; i <= n; i++){
         if(seq !== viewSeq) return;
@@ -1565,6 +1622,108 @@ body.locked .wrap,body.locked dialog{display:none!important}
     try { await db.doc('salaries/' + id).set(body); return true; } catch(e){ writeError(e); return false; }
   }
 
+  // ---------- ToDo (per applicant; README 24-25) ----------
+  let formTodos = [];
+  function dueClass(d){ if(!d) return ''; const t = new Date(d + 'T23:59:59').getTime(); if(isNaN(t)) return ''; const now = Date.now(); if(t < now) return 'over'; if(t - now < 3*DAY) return 'soon'; return ''; }
+  function fmtDue(d){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d||''); if(!m) return ''; const dt = new Date(+m[1], +m[2]-1, +m[3]); return (dt.getMonth()+1) + '/' + dt.getDate() + '(' + W[dt.getDay()] + ')まで'; }
+  function todoNames(){ const set = new Set(); S.apps.forEach(a => (a.todos||[]).forEach(t => { if(t.who) set.add(t.who); })); const me = ($('whoName').textContent || '').replace('ログイン中：',''); if(me) set.add(me); return [...set].sort((a,b) => a.localeCompare(b,'ja')); }
+  function todoRow(t, ro, extra){
+    const dc = t.done ? '' : dueClass(t.due);
+    return '<div class="todo' + (t.done ? ' done' : '') + '"><input type="checkbox" data-tdone="' + esc(t.id) + '"' + (extra || '') + (t.done ? ' checked' : '') + (ro ? ' disabled' : '') + ' aria-label="完了">'
+      + '<span class="tt">' + esc(t.text) + '</span>'
+      + (t.due ? '<span class="duetag ' + dc + '">' + esc(fmtDue(t.due)) + '</span>' : '<span></span>')
+      + (t.who ? '<span class="whotag">' + esc(t.who) + '</span>' : '<span></span>')
+      + (ro ? '<span></span>' : '<button type="button" class="rm" data-tdel="' + esc(t.id) + '"' + (extra || '') + ' aria-label="この ToDo を消す">×</button>') + '</div>';
+  }
+  function paintTodos(){
+    const ro = S.readOnly;
+    $('todoBox').innerHTML = formTodos.length ? formTodos.map(t => todoRow(t, ro)).join('') : '<p class="hint" style="margin:0">ToDo はまだありません。</p>';
+    $('todoAdd').hidden = ro;
+    $('todoWhoList').innerHTML = todoNames().map(n => '<option value="' + esc(n) + '">').join('');
+  }
+  async function saveTodosFor(appId, todos){
+    const a = S.apps.find(x => x.id === appId); if(!a) return false;
+    if(localMode || !db){ a.todos = todos; a.updatedAt = Date.now(); render(); return true; }
+    const patch = {todos, updatedAt: Date.now()}; if(myId) patch.updatedBy = myId;
+    try { await db.collection('applicants').doc(appId).update(patch); return true; } catch(e){ writeError(e); return false; }
+  }
+  async function todoCommit(action, t){
+    const name = S.editing ? ((S.apps.find(x => x.id === S.editing) || {}).name || '') : $('name').value.trim();
+    paintTodos();
+    if(S.editing) await saveTodosFor(S.editing, formTodos.map(x => Object.assign({}, x)));
+    logEvent(action, S.editing || '', name, {detail: t.text + (t.due ? '（' + fmtDue(t.due) + '）' : '') + (t.who ? '・' + t.who : '')});
+  }
+  $('todoAddBtn').addEventListener('click', async () => {
+    const text = $('todoText').value.trim();
+    if(!text){ $('todoErr').textContent = 'やることを入力してください'; $('todoErr').classList.add('show'); $('todoText').focus(); return; }
+    $('todoErr').classList.remove('show');
+    const t = {id: 't' + Date.now().toString(36) + Math.random().toString(36).slice(2,6), text: text.slice(0,200), due: $('todoDue').value || '', who: $('todoWho').value.trim().slice(0,40), done: false, at: Date.now()};
+    if(myId) t.by = myId;
+    formTodos.push(t); $('todoText').value = ''; $('todoDue').value = ''; $('todoWho').value = '';
+    await todoCommit('todo_add', t);
+    $('todoText').focus();
+  });
+  $('todoText').addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); $('todoAddBtn').click(); } });
+  $('todoBox').addEventListener('change', async e => {
+    const cb = e.target.closest('[data-tdone]'); if(!cb || S.readOnly) return;
+    const t = formTodos.find(x => x.id === cb.dataset.tdone); if(!t) return;
+    t.done = cb.checked; if(t.done) t.doneAt = Date.now(); else delete t.doneAt;
+    await todoCommit(t.done ? 'todo_done' : 'todo_undo', t);
+  });
+  $('todoBox').addEventListener('click', async e => {
+    const del = e.target.closest('[data-tdel]'); if(!del || S.readOnly) return;
+    const t = formTodos.find(x => x.id === del.dataset.tdel); if(!t) return;
+    formTodos = formTodos.filter(x => x.id !== t.id);
+    await todoCommit('todo_remove', t);
+  });
+
+  // ---------- ToDo tab (all applicants) ----------
+  const TS = {status:'open', who:'', q:''};
+  function renderTodos(){
+    const el = $('tab-todos');
+    if(el.contains(document.activeElement) && document.activeElement.matches('input')){ paintTodoRows(); return; }
+    const names = todoNames();
+    el.innerHTML = '<div class="sectionhead"><p>すべての応募者の ToDo の一覧です。期限が近い順に並びます。チェックを付けると完了になります。</p></div>'
+      + '<div class="toolbar">'
+      + '<div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="tdQ" type="search" placeholder="内容・応募者の名前で検索" aria-label="ToDo を検索" value="' + esc(TS.q) + '"></div>'
+      + '<select id="tdStatus" aria-label="状態">' + [['open','未完了'],['done','完了'],['all','すべて']].map(o => '<option value="' + o[0] + '"' + (o[0]===TS.status?' selected':'') + '>' + o[1] + '</option>').join('') + '</select>'
+      + '<select id="tdWho" aria-label="担当者"><option value="">すべての担当者</option>' + names.map(n => '<option value="' + esc(n) + '"' + (n===TS.who?' selected':'') + '>' + esc(n) + '</option>').join('') + '</select>'
+      + '</div><div id="tdRows"></div>';
+    paintTodoRows();
+  }
+  function paintTodoRows(){
+    const box = $('tdRows'); if(!box) return;
+    if(!S.loaded){ box.innerHTML = '<div class="panel state">読み込み中…</div>'; return; }
+    const q = TS.q.trim().toLowerCase(), rows = [];
+    S.apps.forEach(a => (a.todos||[]).forEach(t => rows.push({a, t})));
+    const list = rows.filter(({a,t}) => (TS.status === 'all' || (TS.status === 'done' ? t.done : !t.done)) && (!TS.who || t.who === TS.who)
+      && (!q || [t.text, a.name, a.kana, t.who].join(' ').toLowerCase().includes(q)))
+      .sort((x,y) => (x.t.due || '9999-99-99').localeCompare(y.t.due || '9999-99-99') || (x.t.at||0) - (y.t.at||0));
+    if(!list.length){ box.innerHTML = '<div class="panel state"><strong>' + (TS.status === 'open' ? '未完了の ToDo はありません' : 'ToDo がありません') + '</strong>応募者の詳細画面の「ToDo」から足せます。</div>'; return; }
+    let h = '<div class="panel"><div class="scroll"><table style="min-width:720px"><thead><tr><th style="width:56px">完了</th><th>内容</th><th>応募者</th><th>期限</th><th>担当者</th></tr></thead><tbody>';
+    list.forEach(({a,t}) => {
+      const dc = t.done ? '' : dueClass(t.due);
+      h += '<tr style="cursor:default"><td><input type="checkbox" data-tdone="' + esc(t.id) + '" data-app="' + esc(a.id) + '"' + (t.done ? ' checked' : '') + (S.readOnly ? ' disabled' : '') + ' aria-label="完了" style="width:18px;height:18px;accent-color:var(--primary)"></td>'
+        + '<td' + (t.done ? ' style="text-decoration:line-through;color:var(--muted)"' : '') + '>' + esc(t.text) + '</td>'
+        + '<td><button type="button" class="linkbtn" data-open="' + esc(a.id) + '">' + esc(a.name) + '</button></td>'
+        + '<td>' + (t.due ? '<span class="duetag ' + dc + '">' + esc(fmtDue(t.due)) + '</span>' : '<span class="muted">—</span>') + '</td>'
+        + '<td class="small">' + (t.who ? esc(t.who) : '<span class="muted">—</span>') + '</td></tr>';
+    });
+    box.innerHTML = h + '</tbody></table></div></div>';
+  }
+  $('tab-todos').addEventListener('input', e => { if(e.target.id === 'tdQ'){ TS.q = e.target.value; paintTodoRows(); } });
+  $('tab-todos').addEventListener('change', async e => {
+    if(e.target.id === 'tdStatus'){ TS.status = e.target.value; paintTodoRows(); return; }
+    if(e.target.id === 'tdWho'){ TS.who = e.target.value; paintTodoRows(); return; }
+    const cb = e.target.closest('[data-tdone]'); if(!cb || S.readOnly) return;
+    const a = S.apps.find(x => x.id === cb.dataset.app); if(!a) return;
+    const todos = (a.todos||[]).map(x => Object.assign({}, x)); const t = todos.find(x => x.id === cb.dataset.tdone); if(!t) return;
+    t.done = cb.checked; if(t.done) t.doneAt = Date.now(); else delete t.doneAt;
+    if(await saveTodosFor(a.id, todos)) logEvent(t.done ? 'todo_done' : 'todo_undo', a.id, a.name, {detail: t.text});
+    paintTodoRows();
+  });
+  $('tab-todos').addEventListener('click', e => { const b = e.target.closest('[data-open]'); if(b) openForm(b.dataset.open); });
+
   // ---------- birth date -> age ----------
   function paintAge(a){
     const v = $('birthDate').value, el = $('ageView');
@@ -1602,6 +1761,8 @@ body.locked .wrap,body.locked dialog{display:none!important}
     $('agentComment').value = a ? a.agentComment||'' : (p.agentComment||'');
     paintAgentBox();
     $('memo').value = a ? a.memo||'' : (p.memo||'');
+    formTodos = a && Array.isArray(a.todos) ? a.todos.map(t => Object.assign({}, t)) : [];
+    $('todoText').value = ''; $('todoDue').value = ''; $('todoWho').value = ''; $('todoErr').classList.remove('show'); paintTodos();
     formStage = a ? (a.stage||'doc') : (S.fStage && S.fStage!=='out' ? S.fStage : 'doc');
     paintStagePick();
     salLock();
@@ -1689,7 +1850,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
       source, appliedAt:$('appliedAt').value,
       agentId, agentComment: source === 'エージェント' ? $('agentComment').value : '',
       stage:formStage, reached, memo:$('memo').value,
-      rounds: roundsForSave(), attachments: formAtt.slice(),
+      rounds: roundsForSave(), attachments: formAtt.slice(), todos: formTodos.map(t => Object.assign({}, t)),
       createdAt: prev && prev.createdAt ? prev.createdAt : Date.now()
     };
     const id = S.editing || newId('applicants');
@@ -1730,7 +1891,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
   function canvasBlob(c){ return new Promise(res => c.toBlob(b => res(b), 'image/jpeg', 0.85)); }
   async function pdfToImages(file, maxPages){
     const lib = await loadPdfjs();
-    const pdf = await lib.getDocument({data: new Uint8Array(await file.arrayBuffer())}).promise;
+    const pdf = await lib.getDocument({data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false}).promise; // see CVE-2024-4367
     const n = Math.min(pdf.numPages, maxPages), out = [];
     for(let i = 1; i <= n; i++){
       const page = await pdf.getPage(i);
@@ -2079,6 +2240,10 @@ body.locked .wrap,body.locked dialog{display:none!important}
     if(sample){ try { const lm = await sample.limits(); sampleImg = (lm && lm.images) ? lm.images : null; } catch(e){ sampleImg = null; } }
     if(user){
       try { myId = await user.id(); } catch(e){}
+      try { const me = await user.me(); if(me && (me.name || me.avatarUrl)){
+        $('whoName').textContent = 'ログイン中：' + (me.name || 'あなた');
+        if(me.avatarUrl){ const im = $('whoImg'); im.onerror = () => { im.remove(); }; im.src = me.avatarUrl; } else $('whoImg').remove();
+        $('whoami').classList.add('show'); } } catch(e){}
       try { S.admin = !!(await user.canEdit()); } catch(e){}
       try { const w = await user.can('data.write'); if(w === false){ S.readOnly = true; banner('閲覧のみできます。編集するには、採用担当者に権限をもらってください。'); } } catch(e){}
     }
@@ -2131,7 +2296,7 @@ body.locked .wrap,body.locked dialog{display:none!important}
     };
     tick(); gateTimer = setInterval(tick, 1000);
   }
-  function unlock(fresh){ document.body.classList.remove('locked'); $('lockInput').value = ''; gateMsg(''); if(fresh) logEvent('open', '', ''); startApp(); }
+  function unlock(fresh){ document.body.classList.remove('locked'); $('lockInput').value = ''; gateMsg(''); $('logoutNote').hidden = true; if(fresh) logEvent('open', '', ''); startApp(); }
   function lockNow(){
     ss.del(GATE_KEY);
     document.querySelectorAll('dialog[open]').forEach(d => { try { d.close(); } catch(e){} });
@@ -2157,7 +2322,18 @@ body.locked .wrap,body.locked dialog{display:none!important}
     gateMsg('合言葉が違います。（あと'+(MAX_FAILS-gateFails)+'回間違えると、1分間入力できなくなります）');
     $('lockInput').focus();
   });
-  $('lockBtn').addEventListener('click', lockNow);
+  $('lockBtn').addEventListener('click', () => {
+    // "Log out" of the board: the page cannot sign anyone out of claude.ai itself, so it closes the board and says how to
+    logEvent('logout', '', '');
+    lockNow();
+    $('logoutNote').hidden = false;
+  });
+  // sample copies (Cloudflare / GitHub / a downloaded file) first show a "log in with claude.ai" entry screen
+  const isSampleHost = location.protocol === 'file:' || /(^|\.)pages\.dev$|github\.io$|githubusercontent\.com$/.test(location.hostname);
+  if(isSampleHost && !window.claude){
+    document.body.classList.add('show-entry');
+    $('entrySample').addEventListener('click', () => { document.body.classList.remove('show-entry'); if(!(ss.get(GATE_KEY) === GATE_HASH)) setTimeout(() => $('lockInput').focus(), 30); });
+  }
   if(ss.get(GATE_KEY) === GATE_HASH) unlock();
   else if(gateUntil > Date.now()) gateWait();
   else setTimeout(() => $('lockInput').focus(), 30);

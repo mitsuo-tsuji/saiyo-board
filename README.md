@@ -1309,6 +1309,21 @@
 | GitHub に置くファイル | `_headers`、`robots.txt`（リポジトリのいちばん上）、新しい saiyo-board.html |
 | 前提 | GitHub の壊れた `functions/_middleware.js`（中身が1行だけ）があると Cloudflare のデプロイが失敗し、設定が公開されない。先に削除するか、正しい中身に直す |
 | claude.ai の本番 | もともと崎山組の組織のメンバーしか開けず、検索エンジンは読めない。念のためページの中の印だけ付けた |
+| 公開の確認 | 依頼者が壊れた `functions/_middleware.js` を削除し、`_headers`・`robots.txt`・新しい saiyo-board.html を GitHub に追加。Cloudflare への公開を Claude が確認：`/saiyo-board`・`/robots.txt`・`/README.md` のすべてで `X-Robots-Tag: noindex, nofollow`、ページの中に `<meta name="robots" content="noindex, nofollow">`、robots.txt は `Allow: /`（ふさいでいない） |
+
+### 24-27. アクセス解析（Google アナリティクス）（2026年12月）
+
+| 項目 | 内容 |
+|---|---|
+| 依頼 | Google アナリティクスを入れる。アカウントとサイトの登録は依頼者が画面で進め、Claude が案内。測定 ID を読み取り、すべてのページに計測タグ、サイトの下に「このサイトはアクセス解析を使っています」 |
+| 登録 | Google アカウント sakiyama.tsuji@gmail.com（個人の Gmail）。プロパティ「採用管理」、ウェブのデータストリーム「sokutei」（ストリームID 16452049049） |
+| 測定 ID | **G-L5CKWC1VJ5** |
+| ストリームの URL | 「https://saiyo-board.pages.de」と登録されている（v が抜けている）。依頼者が saiyo-board.pages.dev に直す（計測には影響しない） |
+| 計測する場所 | **Cloudflare のサイト（saiyo-board.pages.dev）だけ**。claude.ai の本番は、外部のプログラム（googletagmanager.com）を読み込めない仕組みなので計測できない。動かないタグや事実と違う一文が出ないよう、ページの場所で判断して、saiyo-board.pages.dev のときだけタグを読み込み、一文を表示する |
+| タグの設定 | gtag.js。Google シグナルと広告のパーソナライズはオフ（`allow_google_signals: false`、`allow_ad_personalization_signals: false`） |
+| 送られる情報 | 開いたページの URL・ページ名・おおまかな地域・端末の種類など。応募者の個人情報は URL やページ名に入れない作りなので送られない |
+| 一文 | 「このサイトはアクセス解析（Google アナリティクス）を使っています。」を、入口の画面・合言葉の画面・ボードのいちばん下に表示（saiyo-board.pages.dev のときだけ） |
+| 注意 | 計測の持ち主が個人の Gmail。会社の Google アカウントにも管理者の権限を足しておくと引き継ぎが楽 |
 
 ## 25. まだ確認が取れていないこと
 

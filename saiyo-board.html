@@ -334,6 +334,7 @@ body.show-entry .lock,body.show-entry .brandbar,body.show-entry .wrap{display:no
     <p class="small muted">下のボタンを押すと claude.ai が開きます。ログインしていない場合は、claude.ai のログイン画面が出ます。</p>
     <a class="btn primary" href="https://claude.ai/artifact/AE2iaCbyZVzkDoYA3T28Ep" target="_top" rel="noopener">claude.ai でログインして開く</a>
     <button type="button" class="linkbtn" id="entrySample">見本を見る（データは保存されません）</button>
+    <p class="small muted ganote" hidden style="margin:14px 0 0">このサイトはアクセス解析（Google アナリティクス）を使っています。</p>
   </div>
 </div>
 <div class="lock" id="lock" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
@@ -345,6 +346,7 @@ body.show-entry .lock,body.show-entry .brandbar,body.show-entry .wrap{display:no
     <input id="lockInput" type="password" inputmode="numeric" autocomplete="off" aria-label="合言葉">
     <div class="err" id="lockErr" role="alert"></div>
     <button class="btn primary" type="submit" id="lockGo">開く</button>
+    <p class="small muted ganote" hidden style="margin:14px 0 0">このサイトはアクセス解析（Google アナリティクス）を使っています。</p>
   </form>
 </div>
 <div class="brandbar">
@@ -407,6 +409,7 @@ body.show-entry .lock,body.show-entry .brandbar,body.show-entry .wrap{display:no
   <section id="tab-mail" hidden></section>
   <section id="tab-todos" hidden></section>
   <section id="tab-logs" hidden></section>
+  <p class="small muted ganote" hidden style="margin:32px 0 0;text-align:center">このサイトはアクセス解析（Google アナリティクス）を使っています。</p>
 </div>
 
 <!-- applicant -->
@@ -638,6 +641,19 @@ body.show-entry .lock,body.show-entry .brandbar,body.show-entry .wrap{display:no
 
 <script>
 (function(){
+  // ================= access analytics (Google Analytics 4) =================
+  // Only on the Cloudflare copy: claude.ai published pages block scripts from googletagmanager.com.
+  // No applicant data is ever put in the URL or title, so nothing personal is sent.
+  const GA_ID = 'G-L5CKWC1VJ5';
+  if (/(^|\.)saiyo-board\.pages\.dev$/.test(location.hostname)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const ga = document.createElement('script'); ga.async = true; ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID; document.head.appendChild(ga);
+    document.querySelectorAll('.ganote').forEach(el => { el.hidden = false; });
+  }
+
   // ================= constants =================
   const STAGES = [
     {key:'doc',   label:'書類選考',     c:'var(--s-doc)'},

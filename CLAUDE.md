@@ -616,3 +616,12 @@ saiyo-board.pages.dev は、`functions/_middleware.js`（Pages Functions）で I
 - すべてのページに noindex を付ける。ページの中（`<meta name="robots" content="noindex, nofollow">`）と、Cloudflare が返す情報（`_headers` の `X-Robots-Tag: noindex, nofollow`）の両方。
 - `robots.txt` で `Disallow` を書かない。ふさぐと検索エンジンが noindex の印を読めず、URLだけが検索結果に出ることがあるため。
 - 新しいページやファイルを足すときも、この2つを外さない。
+
+---
+
+## 20. アクセス解析（Google アナリティクス）（2026年12月）
+
+- 測定 ID は G-L5CKWC1VJ5（README.md 24-27）。saiyo-board.html の先頭の `GA_ID`。
+- タグは **saiyo-board.pages.dev のときだけ**読み込む（`location.hostname` で判断）。claude.ai の本番は外部スクリプトが止められるため入れない。
+- 「このサイトはアクセス解析を使っています」の一文（class `ganote`）も、同じ条件のときだけ表示する。
+- 応募者の情報を URL・ページ名・イベントに入れない。入れると Google に送られる。
